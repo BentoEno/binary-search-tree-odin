@@ -1,0 +1,25 @@
+{
+  "name": "hashmap-odin",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/BentoEno/HashMap-Odin#readme",
+  "bugs": {
+    "url": "https://github.com/BentoEno/HashMap-Odin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BentoEno/HashMap-Odin.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "main": "hashmap.js",
+  "scripts": {
+    "test": "jest --watchAll"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/preset-env": "^7.29.7",
+    "babel-jest": "^30.4.1",
+    "jest": "^30.4.2"
+  }
+}
