@@ -12,9 +12,9 @@
   },
   "license": "ISC",
   "author": "",
-  "main": "hashmap.js",
+  "main": "bst.js",
   "scripts": {
-    "test": "jest --watchAll"
+    "test": "jest --watch"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
