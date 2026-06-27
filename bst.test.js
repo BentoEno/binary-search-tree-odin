@@ -15,7 +15,6 @@ describe('Binary Search Tree test suite w/ shared set up', () => {
 
     beforeEach(() => {
         bst = new Tree([4, 9, 13, 21, 28, 33, 47, 58, 64]);
-        prettyPrint(bst.root)
     })
 
     it('check if value is exist within the tree', () => {
@@ -26,7 +25,7 @@ describe('Binary Search Tree test suite w/ shared set up', () => {
     it('insert a new element to the tree and do nothing if its already exist', () => {
         bst.insert(27);
         expect(bst.includes(27)).toBeTruthy();
-        expect(bst.root.left).toBe(27);
+        expect(bst.root.left.data).toBe(27);
     })
 
     it('delete an element from the tree & do nothing if its nonexistent', () => {
