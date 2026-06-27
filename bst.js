@@ -31,8 +31,20 @@ export class Tree {
         return false;
     }
 
-    insert(val) {
-        
+    insert(root, val) {
+        // if the root is null then create new node in the root
+        // if the key is less than root data
+        // recurse in root.left
+        // else recurse in root.right
+        if (root === null) return new Node(val);
+
+        if (val < root.data) {
+            root.left = this.insert(root.left, val);
+        } else {
+            root.right = this.insert(root.right, val);
+        }
+
+        return root;
     }
 
     deleteItem(val) {

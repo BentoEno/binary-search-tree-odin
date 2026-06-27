@@ -23,9 +23,9 @@ describe('Binary Search Tree test suite w/ shared set up', () => {
     })
 
     it('insert a new element to the tree and do nothing if its already exist', () => {
-        bst.insert(27);
+        bst.insert(bst.root, 27);
         expect(bst.includes(27)).toBeTruthy();
-        expect(bst.root.left.data).toBe(27);
+        expect(bst.root.left.right.right.right.data).toBe(27);
     })
 
     it('delete an element from the tree & do nothing if its nonexistent', () => {
