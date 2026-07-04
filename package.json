@@ -1,6 +1,7 @@
 {
   "name": "hashmap-odin",
   "version": "1.0.0",
+  "type": "module",
   "description": "",
   "homepage": "https://github.com/BentoEno/HashMap-Odin#readme",
   "bugs": {

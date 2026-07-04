@@ -29,11 +29,14 @@ describe('Binary Search Tree test suite w/ shared set up', () => {
     })
 
     it('delete an element from the tree & do nothing if its nonexistent', () => {
-        bst.deleteItem(21);
+        bst.deleteItem(bst.root, 21);
         expect(bst.includes(21)).toBeFalsy();
 
-        bst.deleteItem(27);
-        expect(bst.includes(21)).toBeFalsy();
+        bst.deleteItem(bst.root, 9);
+        expect(bst.includes(9)).toBeFalsy();
+
+        bst.deleteItem(bst.root, 27);
+        expect(bst.includes(27)).toBeFalsy();
     })
 
     it('traverses the tree in level order (breadth-first)', () => {

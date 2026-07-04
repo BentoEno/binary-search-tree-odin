@@ -5,6 +5,7 @@ class Node {
         this.right = null;
     }
 }
+
 export class Tree {
     constructor(arr) {
         this.root = this.#buildTree(arr, 0, arr.length - 1);
@@ -32,10 +33,6 @@ export class Tree {
     }
 
     insert(root, val) {
-        // if the root is null then create new node in the root
-        // if the key is less than root data
-        // recurse in root.left
-        // else recurse in root.right
         if (root === null) return new Node(val);
 
         if (val < root.data) {
@@ -47,8 +44,26 @@ export class Tree {
         return root;
     }
 
-    deleteItem(val) {
-        
+    deleteItem(root, val ) {
+        if (root === null) return root;
+
+        if (val < root.data) {
+            root.left = this.deleteItem(root.left, val);
+        } else if (val > root.data) {
+            root.right = this.deleteItem(root.right, val);
+        } else {
+            if (root.left === null) {
+                return root.right;
+            } 
+            if (root.right === null) {
+                return root.left;
+            } 
+
+            const succ = getSuccessor(root);
+            root.data = succ.data;
+            root.right = this.deleteItem(root.right, succ.data)
+        }
+        return root;
     }
 
     levelOrderForEach(callback) {
@@ -70,19 +85,31 @@ export class Tree {
         }
     }
 
-    inOrderForEach(callback) {
+    inOrderForEach(callback, root = this.root) {
         if (!callback) throw('Callback is required');
 
+        if (root === null) return;
+        this.inOrderForEach(callback, root.left);
+        callback(root.data);
+        this.inOrderForEach(callback, root.right);
     }
 
-    preOrderForEach(callback) {
+    preOrderForEach(callback, root = this.root) {
         if (!callback) throw('Callback is required');
 
+        if (root === null) return;
+        callback(root.data);
+        this.inOrderForEach(callback, root.left);
+        this.inOrderForEach(callback, root.right);
     }
 
-    postOrderForEach(callback) {
+    postOrderForEach(callback, root = this.root) {
         if (!callback) throw('Callback is required');
 
+        if (root === null) return;
+        this.inOrderForEach(callback, root.left);
+        this.inOrderForEach(callback, root.right);
+        callback(root.data);
     }
 
     height(val) {
@@ -101,3 +128,17 @@ export class Tree {
 
     }
 }
+
+function getSuccessor(current) {
+    current = current.right;
+    while (current !== null && current.left !== null) {
+        current = current.left;
+    }
+    return current;
+}
+// temporary, remove later
+// const tree = new Tree([4, 9, 13, 21, 28, 33, 47, 58, 64]);
+// debugger
+// tree.deleteItem(tree.root, 21);
+// tree.deleteItem(tree.root, 21);
+// tree.deleteItem(tree.root, 9);
