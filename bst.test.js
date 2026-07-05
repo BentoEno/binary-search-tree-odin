@@ -1,15 +1,5 @@
 import { Tree } from "./bst.js";
 
-const prettyPrint = (node, prefix = '', isLeft = true) => {
-  if (node === null || node === undefined) {
-    return;
-  }
-
-  prettyPrint(node.right, `${prefix}${isLeft ? '│   ' : '    '}`, false);
-  console.log(`${prefix}${isLeft ? '└── ' : '┌── '}${node.data}`);
-  prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
-}
-
 describe('Binary Search Tree test suite w/ shared set up', () => {
     let bst;
 
@@ -61,7 +51,9 @@ describe('Binary Search Tree test suite w/ shared set up', () => {
 
     it('traverses the tree in pre order (root, left, right)', () => {
     const result = [];
+    debugger
     bst.preOrderForEach((value) => result.push(value));
+    console.log(result)
     expect(result).toEqual([28, 9, 4, 13, 21, 47, 33, 58, 64]);
     });
 
@@ -78,6 +70,32 @@ describe('Binary Search Tree test suite w/ shared set up', () => {
     it('throws an error if no callback is provided to postOrderForEach', () => {
     expect(() => bst.postOrderForEach()).toThrow('Callback is required');
     });
+
+    it(`return the number of edges from node to a leaf node within longest path`, () => {
+    expect(bst.height(47)).toBe(2);
+    expect(bst.height(28)).toBe(3);     
+    })
+
+    it(`return the number of edges from node to a root node`, () => {
+    expect(bst.depth(9)).toBe(1);    
+    expect(bst.depth(28)).toBe(2); 
+    })
+
+    it(`return true if tree is balance, otherwise false`, () => {
+    expect(bst.isBalance()).toBeTruthy();
+    })
+
+    it(`rebalance unbalance tree`, () => {
+    bst = new Tree([1]);
+    for (let i = 2; i <= 10; i++) {
+        bst.insert(bst.root, i);
+    }
+    expect(bst.isBalance()).toBeFalsy();
+
+    bst.rebalance();
+    expect(bst.isBalance()).toBeTruthy();
+    })
+
 })
 
 

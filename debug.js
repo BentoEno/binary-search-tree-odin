@@ -12,4 +12,3 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
 const bst = new Tree([4, 9, 13, 21, 28, 33, 47, 58, 64]);
 
 prettyPrint(bst.root);
-console.log(bst.root.left.left.data)

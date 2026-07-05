@@ -99,16 +99,16 @@ export class Tree {
 
         if (root === null) return;
         callback(root.data);
-        this.inOrderForEach(callback, root.left);
-        this.inOrderForEach(callback, root.right);
+        this.preOrderForEach(callback, root.left);
+        this.preOrderForEach(callback, root.right);
     }
 
     postOrderForEach(callback, root = this.root) {
         if (!callback) throw('Callback is required');
 
         if (root === null) return;
-        this.inOrderForEach(callback, root.left);
-        this.inOrderForEach(callback, root.right);
+        this.postOrderForEach(callback, root.left);
+        this.postOrderForEach(callback, root.right);
         callback(root.data);
     }
 
