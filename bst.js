@@ -113,49 +113,57 @@ export class Tree {
     }
 
     height(val) {
-    let current = this.root;
-    let isExist = false;
+        let current = this.root;
+        let isExist = false;
 
-    while (current !== null) {
-        if (current.data === val) {
-            isExist = true;
-            break;
+        while (current !== null) {
+            if (current.data === val) {
+                isExist = true;
+                break;
+            }
+            current = current.data < val ? current.right : current.left;
         }
-        current = current.data < val ? current.right : current.left;
+
+        if (isExist === false) return undefined;
+
+        return this.#getHeight(current);
     }
 
-    if (isExist === false) return undefined;
-
-
-    const getHeight = (node) => {
+    #getHeight(node) {
         if (node === null) return -1;
-        return 1 + Math.max(getHeight(node.left), getHeight(node.right));
-    };
-
-    return getHeight(current);
+        return 1 + Math.max(this.#getHeight(node.left), this.#getHeight(node.right));
     }
 
     depth(val) {
-    let current = this.root;
-    let count = 0;
+        let current = this.root;
+        let count = 0;
 
-    while (current !== null) {
-        if (current.data === val) {
-            return count;
+        while (current !== null) {
+            if (current.data === val) {
+                return count;
+            }
+            current = current.data < val ? current.right : current.left;
+            count++;
         }
-        current = current.data < val ? current.right : current.left;
-        count++;
+
+        return undefined;
     }
 
-    return undefined;
-    }
+    isBalance(node = this.root) {
+        if (node === null) return true;
 
-    isBalance() {
+        const leftHeight = this.#getHeight(node.left);
+        const rightHeight = this.#getHeight(node.right);
 
+        if (Math.abs(leftHeight - rightHeight) > 1) return false;
+
+        return this.isBalance(node.left) && this.isBalance(node.right)
     }
 
     rebalance() {
-
+        const newArr = [];
+        this.levelOrderForEach((val) => newArr.push(val));
+        this.root = this.#buildTree(newArr, 0, newArr.length - 1);
     }
 }
 
@@ -166,9 +174,3 @@ function getSuccessor(current) {
     }
     return current;
 }
-// temporary, remove later
-// const tree = new Tree([4, 9, 13, 21, 28, 33, 47, 58, 64]);
-// debugger
-// tree.deleteItem(tree.root, 21);
-// tree.deleteItem(tree.root, 21);
-// tree.deleteItem(tree.root, 9);

@@ -52,7 +52,6 @@ describe('Binary Search Tree test suite w/ shared set up', () => {
     it('traverses the tree in pre order (root, left, right)', () => {
     const result = [];
     bst.preOrderForEach((value) => result.push(value));
-    console.log(result)
     expect(result).toEqual([28, 9, 4, 13, 21, 47, 33, 58, 64]);
     });
 
