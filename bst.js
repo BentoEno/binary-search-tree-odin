@@ -113,6 +113,33 @@ export class Tree {
     }
 
     height(val) {
+    // find the val node location in the tree
+    // return undefined if it does not exist
+    // while root left and right is not null keep going
+    // add 1 for each while
+    // return
+
+    let current = this.root;
+    let isExist;
+
+    while (current !== null) {
+        if (current.data === val) {
+            isExist = true;
+            break;
+        }
+        current = current.data < val ? current.right : current.left;
+    }
+
+    if (isExist === false) return undefined;
+
+
+    const getHeight = (node) => {
+        if (node === null) return -1;
+        return 1 + Math.max(getHeight(node.left), getHeight(node.right));
+    };
+
+    return getHeight(current);
+
 
     }
 
