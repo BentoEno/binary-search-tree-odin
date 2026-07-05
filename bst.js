@@ -113,14 +113,8 @@ export class Tree {
     }
 
     height(val) {
-    // find the val node location in the tree
-    // return undefined if it does not exist
-    // while root left and right is not null keep going
-    // add 1 for each while
-    // return
-
     let current = this.root;
-    let isExist;
+    let isExist = false;
 
     while (current !== null) {
         if (current.data === val) {
@@ -139,12 +133,21 @@ export class Tree {
     };
 
     return getHeight(current);
-
-
     }
 
     depth(val) {
+    let current = this.root;
+    let count = 0;
 
+    while (current !== null) {
+        if (current.data === val) {
+            return count;
+        }
+        current = current.data < val ? current.right : current.left;
+        count++;
+    }
+
+    return undefined;
     }
 
     isBalance() {

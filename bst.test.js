@@ -72,12 +72,14 @@ describe('Binary Search Tree test suite w/ shared set up', () => {
 
     it(`return the number of edges from node to a leaf node within longest path`, () => {
     expect(bst.height(47)).toBe(2);
-    expect(bst.height(28)).toBe(3);     
+    expect(bst.height(28)).toBe(3);   
+    expect(bst.height(99)).toBeUndefined();   
     })
 
     it(`return the number of edges from node to a root node`, () => {
     expect(bst.depth(9)).toBe(1);    
-    expect(bst.depth(28)).toBe(2); 
+    expect(bst.depth(58)).toBe(2); 
+    expect(bst.depth(99)).toBeUndefined(); 
     })
 
     it(`return true if tree is balance, otherwise false`, () => {
